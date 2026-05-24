@@ -1,5 +1,5 @@
 import { Command } from "commander";
-import { addTask } from "../utils";
+import {addTask, updateTask} from "../utils";
 
 
 export function loadCommands(program: Command) {
@@ -20,7 +20,7 @@ export function loadCommands(program: Command) {
     program
         .command("update <id> <task>")
         .description("Update task to the task manager")
-        .action(() => {
-
+        .action(async (id: number, task: string) => {
+            await updateTask(Number(id), task);
         })
 }

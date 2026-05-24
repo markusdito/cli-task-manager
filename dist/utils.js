@@ -1,9 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.addTask = addTask;
+exports.updateTask = updateTask;
 const promises_1 = require("node:fs/promises");
+const filePath = "./src/data/data.json";
 async function addTask(task) {
-    const filePath = "./src/data/data.json";
     let tasks = [];
     let format = {};
     try {
@@ -23,4 +24,26 @@ async function addTask(task) {
     await (0, promises_1.writeFile)(filePath, JSON.stringify(tasks, null, 2));
     const parsedFormat = JSON.parse(JSON.stringify(format));
     console.log(`Task "${task}" added to the task manager, with id ${parsedFormat.id}`);
+}
+async function updateTask(taskId, newTask) {
+    let tasks = [];
+    try {
+        const data = await (0, promises_1.readFile)(filePath, "utf-8");
+        tasks = JSON.parse(data);
+    }
+    catch (e) {
+        console.log("File doesn't exist, create first");
+        return;
+    }
+    // for (let i = 0; i < tasks.length; i++) {
+    //     if (tasks[i].id === taskId) {
+    //         tasks[i].task = newTask;
+    //         break;
+    //     }
+    // }
+    tasks = tasks.map((task) => task.id === taskId
+        ? { ...task, task: newTask }
+        : task);
+    await (0, promises_1.writeFile)(filePath, JSON.stringify(tasks, null, 2));
+    console.log(`Task with id ${taskId} updated to ${newTask}`);
 }

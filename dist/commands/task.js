@@ -15,4 +15,10 @@ function loadCommands(program) {
         .action(async (task) => {
         await (0, utils_1.addTask)(task);
     });
+    program
+        .command("update <id> <task>")
+        .description("Update task to the task manager")
+        .action(async (id, task) => {
+        await (0, utils_1.updateTask)(Number(id), task);
+    });
 }
