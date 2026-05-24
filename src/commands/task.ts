@@ -23,4 +23,11 @@ export function loadCommands(program: Command) {
         .action(async (id: number, task: string) => {
             await updateTask(Number(id), task);
         })
+
+    program
+        .command("delete <task>")
+        .description("Delete task")
+        .action(async (id: number) => {
+            await deleteTask(Number(id));
+        })
 }
