@@ -65,3 +65,18 @@ export async function deleteTask(taskId: number) {
     await writeFile(filePath, JSON.stringify(tasks, null, 2))
     console.log(`Task with id ${taskId} deleted from task manager`);
 }
+
+
+async function checksFile(filePath: string, customText: string): Promise<any> {
+    let tasks = []
+
+    try {
+        const data = await readFile(filePath, "utf-8");
+        tasks = JSON.parse(data);
+    } catch (e) {
+        console.log(`File doesn't exist, ${ customText }`)
+        return;
+    }
+
+    return tasks;
+}
