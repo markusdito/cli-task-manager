@@ -21,5 +21,6 @@ async function addTask(task) {
     };
     tasks.push(format);
     await (0, promises_1.writeFile)(filePath, JSON.stringify(tasks, null, 2));
-    console.log(`Task "${task}" added to the task manager.`);
+    const parsedFormat = JSON.parse(JSON.stringify(format));
+    console.log(`Task "${task}" added to the task manager, with id ${parsedFormat.id}`);
 }
