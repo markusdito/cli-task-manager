@@ -1,5 +1,5 @@
 import { Command } from "commander";
-import {addTask, updateTask} from "../utils";
+import {addTask, updateTask, deleteTask} from "../utils";
 
 
 export function loadCommands(program: Command) {

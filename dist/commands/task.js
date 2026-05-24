@@ -21,4 +21,10 @@ function loadCommands(program) {
         .action(async (id, task) => {
         await (0, utils_1.updateTask)(Number(id), task);
     });
+    program
+        .command("delete <task>")
+        .description("Delete task")
+        .action(async (id) => {
+        await (0, utils_1.deleteTask)(Number(id));
+    });
 }
