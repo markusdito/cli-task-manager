@@ -16,4 +16,11 @@ export function loadCommands(program: Command) {
         .action (async (task) => {
             await addTask(task)
         })
+
+    program
+        .command("update <id> <task>")
+        .description("Update task to the task manager")
+        .action(() => {
+
+        })
 }

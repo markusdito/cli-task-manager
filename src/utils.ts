@@ -1,7 +1,8 @@
 import { writeFile, readFile } from "node:fs/promises";
 
+const filePath = "./src/data/data.json";
+
 export async function addTask(task: string): Promise<void> {
-    const filePath = "./src/data/data.json";
     let tasks = []
     let format = {}
 
@@ -24,4 +25,8 @@ export async function addTask(task: string): Promise<void> {
     const parsedFormat = JSON.parse(JSON.stringify(format))
 
     console.log(`Task "${task}" added to the task manager, with id ${parsedFormat.id}`);
+}
+
+export async function updateTask( id: number, task: string) {
+
 }
