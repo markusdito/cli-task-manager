@@ -1,4 +1,6 @@
 import { Command } from "commander";
+import { addTask } from "../utils";
+
 
 export function loadCommands(program: Command) {
     program
@@ -9,10 +11,9 @@ export function loadCommands(program: Command) {
         })
 
     program
-        .command("list")
-        .description("Lists tasks")
-        .action(() => {
-            console.log("1. Task One - Due: Tomorrow");
-            console.log("2. Task Two - Due: Next Week");
+        .command("add <task>")
+        .description("Add task to the task manager")
+        .action (async (task) => {
+            await addTask(task)
         })
 }

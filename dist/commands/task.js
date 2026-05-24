@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.loadCommands = loadCommands;
+const utils_1 = require("../utils");
 function loadCommands(program) {
     program
         .command("desc")
@@ -9,10 +10,9 @@ function loadCommands(program) {
         console.log("System is running smoothly. No issues detected.");
     });
     program
-        .command("list")
-        .description("Lists tasks")
-        .action(() => {
-        console.log("1. Task One - Due: Tomorrow");
-        console.log("2. Task Two - Due: Next Week");
+        .command("add <task>")
+        .description("Add task to the task manager")
+        .action(async (task) => {
+        await (0, utils_1.addTask)(task);
     });
 }
