@@ -27,15 +27,7 @@ async function addTask(task) {
     console.log(`Task "${task}" added to the task manager, with id ${parsedFormat.id}`);
 }
 async function updateTask(taskId, newTask) {
-    let tasks = [];
-    try {
-        const data = await (0, promises_1.readFile)(filePath, "utf-8");
-        tasks = JSON.parse(data);
-    }
-    catch (e) {
-        console.log("File doesn't exist, create first");
-        return;
-    }
+    let tasks = await checksFile(filePath, "create first");
     if (tasks.some((task) => task.id === taskId)) {
         tasks = tasks.map((task) => task.id === taskId
             ? { ...task, task: newTask }

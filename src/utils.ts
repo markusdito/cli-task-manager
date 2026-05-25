@@ -28,24 +28,19 @@ export async function addTask(task: string): Promise<void> {
 }
 
 export async function updateTask( taskId: number, newTask: string) {
-    let tasks = []
+    let tasks = await checksFile(filePath, "create first")
 
-    try {
-        const data = await readFile(filePath, "utf-8");
-        tasks = JSON.parse(data);
-    } catch (e) {
-        console.log("File doesn't exist, create first");
-        return;
+    if (tasks.some((task: any) => task.id === taskId)) {
+        tasks = tasks.map((task: any) =>
+            task.id === taskId
+                ? {...task, task: newTask}
+                : task
+        )
+        await writeFile(filePath, JSON.stringify(tasks, null, 2))
+        console.log(`Task with id ${taskId} updated to ${newTask}`);
+    } else {
+        console.log(`Task with id ${taskId} doesn't exist, cannot update`);
     }
-
-    tasks = tasks.map((task: any) =>
-        task.id === taskId
-            ? {...task, task: newTask }
-            : task
-    )
-
-    await writeFile(filePath, JSON.stringify(tasks, null, 2))
-    console.log(`Task with id ${taskId} updated to ${newTask}`);
 }
 
 export async function deleteTask(taskId: number) {
