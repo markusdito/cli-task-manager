@@ -49,23 +49,19 @@ export async function updateTask( taskId: number, newTask: string) {
 }
 
 export async function deleteTask(taskId: number) {
-    let tasks = []
+    const tasks = await checksFile(filePath, "create first")
+    const taskIndex = tasks.findIndex((task: any) => task.id === taskId);
 
-    try {
-        const data = await readFile(filePath, "utf-8");
-        tasks = JSON.parse(data);
-    } catch (e) {
-        console.log("File doesn't exist, create first");
+    if (taskIndex > 0) {
+        tasks.splice(taskIndex, 1);
+    } else {
+        console.log(`Task with id ${taskId} doesn't exist, cannot delete`);
         return;
     }
-
-    const taskIndex = tasks.findIndex((task: any) => task.id === taskId);
-    tasks.splice(taskIndex, 1);
 
     await writeFile(filePath, JSON.stringify(tasks, null, 2))
     console.log(`Task with id ${taskId} deleted from task manager`);
 }
-
 
 async function checksFile(filePath: string, customText: string): Promise<any> {
     let tasks = []

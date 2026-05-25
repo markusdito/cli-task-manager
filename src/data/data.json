@@ -1,22 +1,7 @@
 [
   {
     "id": 1,
-    "task": "task 1",
-    "done": false
-  },
-  {
-    "id": 2,
-    "task": "task 2",
-    "done": false
-  },
-  {
-    "id": 4,
-    "task": "task 4",
-    "done": false
-  },
-  {
-    "id": 4,
-    "task": "task 5",
+    "task": "asodij",
     "done": false
   }
 ]

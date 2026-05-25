@@ -36,16 +36,27 @@ async function updateTask(taskId, newTask) {
         console.log("File doesn't exist, create first");
         return;
     }
-    tasks = tasks.map((task) => task.id === taskId
-        ? { ...task, task: newTask }
-        : task);
-    await (0, promises_1.writeFile)(filePath, JSON.stringify(tasks, null, 2));
-    console.log(`Task with id ${taskId} updated to ${newTask}`);
+    if (tasks.some((task) => task.id === taskId)) {
+        tasks = tasks.map((task) => task.id === taskId
+            ? { ...task, task: newTask }
+            : task);
+        await (0, promises_1.writeFile)(filePath, JSON.stringify(tasks, null, 2));
+        console.log(`Task with id ${taskId} updated to ${newTask}`);
+    }
+    else {
+        console.log(`Task with id ${taskId} doesn't exist, cannot update`);
+    }
 }
 async function deleteTask(taskId) {
     const tasks = await checksFile(filePath, "create first");
     const taskIndex = tasks.findIndex((task) => task.id === taskId);
-    tasks.splice(taskIndex, 1);
+    if (taskIndex > 0) {
+        tasks.splice(taskIndex, 1);
+    }
+    else {
+        console.log(`Task with id ${taskId} doesn't exist, cannot delete`);
+        return;
+    }
     await (0, promises_1.writeFile)(filePath, JSON.stringify(tasks, null, 2));
     console.log(`Task with id ${taskId} deleted from task manager`);
 }
