@@ -1,7 +1,12 @@
 [
   {
-    "id": 1,
+    "id": 3,
     "task": "asodijasd",
-    "done": false
+    "status": "todo"
+  },
+  {
+    "id": 4,
+    "task": "asodijasd",
+    "status": "todo"
   }
 ]
