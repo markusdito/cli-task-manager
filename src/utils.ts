@@ -56,8 +56,16 @@ export async function deleteTask(taskId: number) {
     console.log(`Task with id ${taskId} deleted from task manager`);
 }
 
-export async function listTask() {
+export async function listTask(status: string = "plain") {
+    const tasks = await checksFile(FILE_PATH, "create first")
 
+    if (status === "plain") {
+        tasks.forEach(printTask)
+    } else {
+        tasks
+            .filter(task => task.status === status)
+            .forEach(printTask)
+    }
 }
 
 async function checksFile(filePath: string, customText: string): Promise<any[]> {
@@ -68,4 +76,8 @@ async function checksFile(filePath: string, customText: string): Promise<any[]> 
         console.log(`File doesn't exist, ${customText}`)
         return [];
     }
+}
+
+function printTask(task: Format) {
+    console.log(`ID: ${task.id},\ntask: ${task.task},\nstatus: ${task.status}\n`);
 }
