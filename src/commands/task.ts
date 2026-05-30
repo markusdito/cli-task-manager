@@ -25,16 +25,30 @@ export function loadCommands(program: Command) {
         })
 
     program
-        .command("delete <task>")
+        .command("delete <id>")
         .description("Delete task")
         .action(async (id: number) => {
             await deleteTask(Number(id));
         })
 
     program
-        .command("list")
+        .command("list [status]")
         .description("List tasks for task")
-        .action(async () => {
-            await listTask()
+        .action(async (status: string) => {
+            await listTask(status)
+        })
+
+    program
+        .command("mark-in-progress <id>")
+        .description("Mark in-progress for task")
+        .action(async (id: number) => {
+
+        })
+
+    program
+        .command("mark-done <id>")
+        .description("Mark done for task")
+        .action(async (id: number) => {
+
         })
 }

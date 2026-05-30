@@ -22,9 +22,25 @@ function loadCommands(program) {
         await (0, utils_1.updateTask)(Number(id), task);
     });
     program
-        .command("delete <task>")
+        .command("delete <id>")
         .description("Delete task")
         .action(async (id) => {
         await (0, utils_1.deleteTask)(Number(id));
+    });
+    program
+        .command("list [status]")
+        .description("List tasks for task")
+        .action(async (status) => {
+        await (0, utils_1.listTask)(status);
+    });
+    program
+        .command("mark-in-progress <id>")
+        .description("Mark in-progress for task")
+        .action(async (id) => {
+    });
+    program
+        .command("mark-done <id>")
+        .description("Mark done for task")
+        .action(async (id) => {
     });
 }
