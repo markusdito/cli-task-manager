@@ -56,6 +56,10 @@ export async function deleteTask(taskId: number) {
     console.log(`Task with id ${taskId} deleted from task manager`);
 }
 
+export async function listTask() {
+
+}
+
 async function checksFile(filePath: string, customText: string): Promise<any[]> {
     try {
         const data = await readFile(filePath, "utf-8");

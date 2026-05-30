@@ -1,5 +1,5 @@
 import { Command } from "commander";
-import {addTask, updateTask, deleteTask} from "../utils";
+import {addTask, updateTask, deleteTask, listTask} from "../utils";
 
 
 export function loadCommands(program: Command) {
@@ -29,5 +29,12 @@ export function loadCommands(program: Command) {
         .description("Delete task")
         .action(async (id: number) => {
             await deleteTask(Number(id));
+        })
+
+    program
+        .command("list")
+        .description("List tasks for task")
+        .action(async () => {
+            await listTask()
         })
 }
