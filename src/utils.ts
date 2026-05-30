@@ -1,9 +1,10 @@
 import {writeFile, readFile} from "node:fs/promises";
+
 const FILE_PATH = "./src/data/data.json";
 type Format = {
-    "id": number,
-    "task": string,
-    "status": string
+    id: number,
+    task?: string,
+    status?: string
 }
 
 export async function addTask(task: string): Promise<void> {
@@ -11,7 +12,7 @@ export async function addTask(task: string): Promise<void> {
     const parsed = Array.isArray(tasks) ? tasks : []
 
     const lastId = parsed.length != 0 ? parsed[parsed.length - 1].id : 0;
-    const format: Format  = {
+    const format: Format = {
         "id": lastId + 1,
         "task": task,
         "status": "todo",
@@ -23,22 +24,31 @@ export async function addTask(task: string): Promise<void> {
     console.log(`Task "${task}" added to the task manager, with id ${parsedFormat.id}`);
 }
 
-export async function updateTask(taskId: number, newTask: string) {
+export async function updateTask( { id, task, status }: Format ): Promise<void> {
     let tasks = await checksFile(FILE_PATH, "create first")
-    const taskIndex = tasks.findIndex((task: any) => task.id === taskId);
+    const taskIndex = tasks.findIndex((task: any) => task.id === id);
 
     if (taskIndex === -1) {
-        console.log(`Task with id ${taskId} does not exist`);
+        console.log(`Task with id ${id} does not exist`);
         return;
     }
 
-    tasks[taskIndex] = {
-        ...tasks[taskIndex],
-        task: newTask,
-    };
+    if (task !== undefined) {
+        tasks[taskIndex] = {
+            ...tasks[taskIndex],
+            task: task,
+        };
+    }
+
+    if (status !== undefined) {
+        tasks[taskIndex] = {
+            ...tasks[taskIndex],
+            status: status,
+        };
+    }
 
     await writeFile(FILE_PATH, JSON.stringify(tasks, null, 2))
-    console.log(`Task with id ${taskId} updated to ${newTask}`)
+    console.log(task !== undefined ? `Task with id ${id} updated to ${task}` : `Task with id ${id} updated to ${status}`)
 }
 
 export async function deleteTask(taskId: number) {

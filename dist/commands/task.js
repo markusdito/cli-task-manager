@@ -19,7 +19,7 @@ function loadCommands(program) {
         .command("update <id> <task>")
         .description("Update task to the task manager")
         .action(async (id, task) => {
-        await (0, utils_1.updateTask)(Number(id), task);
+        await (0, utils_1.updateTask)({ id: Number(id), task: task });
     });
     program
         .command("delete <id>")
@@ -36,11 +36,9 @@ function loadCommands(program) {
     program
         .command("mark-in-progress <id>")
         .description("Mark in-progress for task")
-        .action(async (id) => {
-    });
+        .action(async (id) => (0, utils_1.updateTask)({ id: Number(id), status: "in-progress" }));
     program
         .command("mark-done <id>")
         .description("Mark done for task")
-        .action(async (id) => {
-    });
+        .action(async (id) => (0, utils_1.updateTask)({ id: Number(id), status: "done" }));
 }

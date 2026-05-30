@@ -20,19 +20,27 @@ async function addTask(task) {
     const parsedFormat = JSON.parse(JSON.stringify(format));
     console.log(`Task "${task}" added to the task manager, with id ${parsedFormat.id}`);
 }
-async function updateTask(taskId, newTask) {
+async function updateTask({ id, task, status }) {
     let tasks = await checksFile(FILE_PATH, "create first");
-    const taskIndex = tasks.findIndex((task) => task.id === taskId);
+    const taskIndex = tasks.findIndex((task) => task.id === id);
     if (taskIndex === -1) {
-        console.log(`Task with id ${taskId} does not exist`);
+        console.log(`Task with id ${id} does not exist`);
         return;
     }
-    tasks[taskIndex] = {
-        ...tasks[taskIndex],
-        task: newTask,
-    };
+    if (task !== undefined) {
+        tasks[taskIndex] = {
+            ...tasks[taskIndex],
+            task: task,
+        };
+    }
+    if (status !== undefined) {
+        tasks[taskIndex] = {
+            ...tasks[taskIndex],
+            status: status,
+        };
+    }
     await (0, promises_1.writeFile)(FILE_PATH, JSON.stringify(tasks, null, 2));
-    console.log(`Task with id ${taskId} updated to ${newTask}`);
+    console.log(task !== undefined ? `Task with id ${id} updated to ${task}` : `Task with id ${id} updated to ${status}`);
 }
 async function deleteTask(taskId) {
     const tasks = await checksFile(FILE_PATH, "create first");

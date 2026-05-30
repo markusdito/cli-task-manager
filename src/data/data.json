@@ -7,7 +7,7 @@
   {
     "id": 4,
     "task": "asodijasd",
-  "status": "done"
+    "status": "done"
   },
   {
     "id": 5,
@@ -16,17 +16,12 @@
   },
   {
     "id": 6,
-    "task": "asodijasd",
-    "status": "in-progress"
-  },
-  {
-    "id": 7,
-    "task": "asodijasd",
-    "status": "in-progress"
+    "task": "aisojdaois",
+    "status": "done"
   },
   {
     "id": 8,
-    "task": "asodijasd",
+    "task": "asd",
     "status": "in-progress"
   }
 ]
