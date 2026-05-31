@@ -11,6 +11,13 @@ export function loadCommands(program: Command) {
         })
 
     program
+        .command("help")
+        .description("List of all features")
+        .action (() => {
+            console.log("List of all features");
+        })
+
+    program
         .command("add <task>")
         .description("Add task to the task manager")
         .action (async (task) => {
